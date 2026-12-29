@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЕГЭ Обществознание — Учебные материалы и тренажёры</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo">ЕГЭ</span>
+        <div>
+          <h1>Обществознание</h1>
+          <p class="brand-sub">Учебные материалы и тренажёры по кодификатору ФИПИ</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <button class="nav-btn active" data-section="plans">Планы (№24)</button>
+        <button class="nav-btn" data-section="terms">Термины (№18)</button>
+        <button class="nav-btn" data-section="constitution">Конституция (№23)</button>
+        <button class="nav-btn" data-section="theory">Теория</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- СЕКЦИЯ: ТРЕНАЖЁР ПЛАНОВ -->
+    <section id="section-plans" class="app-section active">
+      <div class="progress-card">
+        <div class="progress-info">
+          <h2>Тренажёр сложных планов (Задание №24)</h2>
+          <p id="plans-stats-text">Освоено: 0 из 0</p>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="plans-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="block-filters">
+          <button class="chip active" data-block="all">Все блоки</button>
+          <button class="chip" data-block="human">Человек и общество</button>
+          <button class="chip" data-block="economy">Экономика</button>
+          <button class="chip" data-block="social">Социальные отношения</button>
+          <button class="chip" data-block="politics">Политика</button>
+          <button class="chip" data-block="law">Право</button>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="plan-search" placeholder="Поиск темы плана..." autocomplete="off">
+          <select id="status-filter" aria-label="Фильтр по статусу">
+            <option value="all">Все статусы</option>
+            <option value="todo">Не решены</option>
+            <option value="review">Повторить</option>
+            <option value="done">Освоены</option>
+          </select>
+          <button class="btn btn-secondary" id="random-plan-btn">Случайная тема</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="plans-sidebar">
+          <div class="sidebar-header">
+            <span>Темы (<span id="plans-count">0</span>)</span>
+          </div>
+          <ul id="plans-list" class="plans-list"></ul>
+        </aside>
+
+        <div class="plan-editor-panel" id="plan-workspace">
+          <div class="empty-state">Выберите тему слева, чтобы начать тренировку.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ: КАРТОЧКИ ТЕРМИНОВ (№18) -->
+    <section id="section-terms" class="app-section">
+      <div class="progress-card">
+        <div class="progress-info">
+          <h2>Карточки терминов и признаков (Задание №18)</h2>
+          <p id="terms-stats-text">Изучено: 0 из 0</p>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="terms-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="terms-block-filters">
+          <button class="chip active" data-block="all">Все блоки</button>
+          <button class="chip" data-block="human">Человек и общество</button>
+          <button class="chip" data-block="economy">Экономика</button>
+          <button class="chip" data-block="social">Социальные отношения</button>
+          <button class="chip" data-block="politics">Политика</button>
+          <button class="chip" data-block="law">Право</button>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="terms-search" placeholder="Поиск термина или признака..." autocomplete="off">
+          <select id="terms-status-filter" aria-label="Фильтр по статусу">
+            <option value="all">Все статусы</option>
+            <option value="todo">Не изучены</option>
+            <option value="review">Повторить</option>
+            <option value="done">Знаю</option>
+          </select>
+          <button class="chip chip-toggle" id="terms-top-toggle" aria-pressed="false">★ Только Топ ФИПИ / ЕГЭ</button>
+          <button class="btn btn-secondary" id="terms-shuffle-btn">Перемешать</button>
+          <div class="mode-switch" role="group" aria-label="Режим отображения">
+            <button class="mode-btn active" data-mode="cards">Карточки</button>
+            <button class="mode-btn" data-mode="list">Список</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="terms-cards-view">
+        <div class="flashcard-stage" id="flashcard-stage"></div>
+        <div class="flashcard-controls" id="flashcard-controls"></div>
+      </div>
+
+      <div id="terms-list-view" style="display: none;">
+        <div class="terms-list-toolbar">
+          <span id="terms-list-count">Найдено: 0</span>
+          <button class="btn btn-secondary btn-sm" id="terms-expand-all-btn">Раскрыть все признаки</button>
+        </div>
+        <div id="terms-list-grid" class="terms-list-grid"></div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ: КОНСТИТУЦИЯ РФ (ЗАДАНИЕ №23) -->
+    <section id="section-constitution" class="app-section">
+      <div class="progress-card">
+        <div class="progress-info">
+          <h2>Тренажёр по Конституции РФ (Задание №23)</h2>
+          <p id="t23-stats-text">Освоено: 0 из 0</p>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="t23-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="t23-cat-filters">
+          <button class="chip active" data-cat="all">Все темы</button>
+          <button class="chip" data-cat="basics">Основы конституционного строя</button>
+          <button class="chip" data-cat="rights">Права и свободы</button>
+          <button class="chip" data-cat="economy">Экономика и труд</button>
+          <button class="chip" data-cat="family">Семья, культура и наука</button>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="t23-search" placeholder="Поиск характеристики РФ..." autocomplete="off">
+          <select id="t23-status-filter" aria-label="Фильтр по статусу">
+            <option value="all">Все статусы</option>
+            <option value="todo">Не решены</option>
+            <option value="review">Повторить</option>
+            <option value="done">Освоены</option>
+          </select>
+          <button class="btn btn-secondary" id="t23-random-btn">Случайное задание</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="plans-sidebar">
+          <div class="sidebar-header">
+            <span>Задания (<span id="t23-count">0</span>)</span>
+          </div>
+          <ul id="t23-list" class="plans-list"></ul>
+        </aside>
+
+        <div class="plan-editor-panel" id="t23-workspace">
+          <div class="empty-state">Выберите задание слева, чтобы начать тренировку.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ: ТЕОРИЯ ПО КОДИФИКАТОРУ -->
+    <section id="section-theory" class="app-section">
+      <div class="progress-card">
+        <div class="progress-info">
+          <h2>Теория по кодификатору ФИПИ</h2>
+          <p id="theory-stats-text">Выучено: 0 из 0</p>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="theory-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="theory-block-filters">
+          <button class="chip active" data-block="all">Все блоки</button>
+          <button class="chip" data-block="human">Человек и общество</button>
+          <button class="chip" data-block="economy">Экономика</button>
+          <button class="chip" data-block="social">Социальные отношения</button>
+          <button class="chip" data-block="politics">Политика</button>
+          <button class="chip" data-block="law">Право</button>
+        </div>
+
+        <div class="search-row">
+          <input type="search" id="theory-search" placeholder="Поиск по темам и тексту конспектов..." autocomplete="off">
+          <select id="theory-status-filter" aria-label="Фильтр по статусу">
+            <option value="all">Все статусы</option>
+            <option value="todo">Не учил</option>
+            <option value="review">В процессе</option>
+            <option value="done">Выучил</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="plans-sidebar">
+          <div class="sidebar-header">
+            <span>Темы (<span id="theory-count">0</span>)</span>
+          </div>
+          <ul id="theory-list" class="plans-list"></ul>
+        </aside>
+
+        <div class="plan-editor-panel" id="theory-workspace">
+          <div class="empty-state">Выберите тему слева, чтобы открыть конспект.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Прогресс и черновики автоматически сохраняются в вашем браузере.</p>
+    </div>
+  </footer>
+
+  <script src="data/plans.js"></script>
+  <script src="data/terms.js"></script>
+  <script src="data/task23.js"></script>
+  <script src="data/theory-human.js"></script>
+  <script src="data/theory-economy.js"></script>
+  <script src="data/theory-social.js"></script>
+  <script src="data/theory-politics.js"></script>
+  <script src="data/theory-law.js"></script>
+  <script src="js/plans.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/task23.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
